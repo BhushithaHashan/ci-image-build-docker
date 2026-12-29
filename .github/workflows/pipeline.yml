@@ -27,7 +27,7 @@ jobs:
     run  : docker build -t web-api:${{ github.sha }} .
 
     -name: test docker image
-    run  :|
+    run  : |
           docker run -d --name api-test -p 8080:8080 web-api:${{ github.sha }}
           sleep 2
           curl -f http://localhost:8080
