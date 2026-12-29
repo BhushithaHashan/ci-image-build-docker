@@ -10,26 +10,26 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      -name: Checkout code
+      - name: Checkout code
       uses : actions/checkout@v7
 
-      -name: Run http unit test
+      - name: Run http unit test
       run  : python3 test_server.py
   build-and-verify:
     needs: test
     if: github.ref == 'refs/head/main'
     runs-on: ubuntu-latest
-    steps: 
-    -name: Checkout code
-    uses : actions/checkout@v7
+    steps:
+      - name: Checkout code
+      uses : actions/checkout@v7
 
-    -name: Build Docker image tagged with commit SHA
-    run  : docker build -t web-api:${{ github.sha }} .
+      - name: Build Docker image tagged with commit SHA
+      run  : docker build -t web-api:${{ github.sha }} .
 
-    -name: test docker image
-    run  : |
-          docker run -d --name api-test -p 8080:8080 web-api:${{ github.sha }}
-          sleep 2
-          curl -f http://localhost:8080
-          docker stop api-test
+      - name: test docker image
+      run  : |
+            docker run -d --name api-test -p 8080:8080 web-api:${{ github.sha }}
+            sleep 2
+            curl -f http://localhost:8080
+            docker stop api-test
 
